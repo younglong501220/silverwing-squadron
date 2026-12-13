@@ -32,7 +32,7 @@ export const HangarModal: React.FC<HangarModalProps> = ({
           <Plane className="w-6 h-6 text-yellow-400 animate-pulse" />
           <div>
             <h2 className="text-xl sm:text-2xl font-bold tracking-wider text-yellow-400">
-              STRIKERS HANGAR 機庫整備
+              WING HANGAR 機庫整備
             </h2>
             <p className="text-xs text-slate-400">SELECT YOUR COMBAT AIRCRAFT // 選擇出擊戰機</p>
           </div>
@@ -168,7 +168,7 @@ export const HangarModal: React.FC<HangarModalProps> = ({
           <div className="bg-yellow-950/20 border border-yellow-500/30 p-3.5 rounded-lg">
             <div className="flex items-center gap-2 mb-1.5">
               <span className="px-1.5 py-0.5 bg-yellow-500/20 border border-yellow-500/50 text-yellow-300 text-[11px] font-bold rounded">
-                彩京蓄力技 (CHARGE SHOT)
+                蓄力技 (CHARGE SHOT)
               </span>
               <span className="text-sm font-bold text-white">{currentPlane.chargeName}</span>
             </div>

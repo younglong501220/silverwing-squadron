@@ -77,7 +77,7 @@ export const AIRCRAFT_LIST: PlaneConfig[] = [
     hitboxRadius: 4,
     primaryColor: '#3a4b41',
     accentColor: '#e0c068',
-    description: '獨特的前翼推力螺旋槳高速截擊機，搭載 30mm 機砲，彩京經典「居合武士刀斬」。',
+    description: '獨特的前翼推力螺旋槳高速截擊機，搭載 30mm 機砲，經典「居合武士刀斬」。',
     chargeName: '雷切武士居合斬',
     chargeDesc: '向前斬出巨大光刃，斬斷所有敵彈並造成毀滅性重創',
     bombName: '噴氣助推地獄業火',

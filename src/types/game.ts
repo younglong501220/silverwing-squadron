@@ -33,7 +33,7 @@ export type GameState =
   | 'VICTORY'
   | 'LEADERBOARD';
 
-export type Difficulty = 'NORMAL' | 'HARD' | 'PSIKYO';
+export type Difficulty = 'NORMAL' | 'HARD' | 'INSANE';
 
 export interface HighScoreEntry {
   id: string;

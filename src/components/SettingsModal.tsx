@@ -64,7 +64,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
           <div>
             <label className="text-xs text-slate-300 block mb-1.5">難度選擇 (DIFFICULTY)</label>
             <div className="grid grid-cols-3 gap-2">
-              {(['NORMAL', 'HARD', 'PSIKYO'] as Difficulty[]).map((d) => (
+              {(['NORMAL', 'HARD', 'INSANE'] as Difficulty[]).map((d) => (
                 <button
                   key={d}
                   onClick={() => onSetDifficulty(d)}
@@ -74,12 +74,12 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                       : 'border-slate-700 bg-slate-800/60 text-slate-400 hover:text-white'
                   }`}
                 >
-                  {d === 'NORMAL' ? '普通 (NORMAL)' : d === 'HARD' ? '困難 (HARD)' : '彩京魔界 (PSIKYO)'}
+                  {d === 'NORMAL' ? '普通 (NORMAL)' : d === 'HARD' ? '困難 (HARD)' : '狂暴彈幕 (INSANE)'}
                 </button>
               ))}
             </div>
             <p className="text-[10px] text-slate-500 mt-1">
-              {difficulty === 'PSIKYO' ? '高速狙擊彈速增加 30%，狂暴彈幕再現！' : '經典彩京 1945 街機手感平衡'}
+              {difficulty === 'INSANE' ? '高速狙擊彈速增加 30%，狂暴彈幕再現！' : '經典街機 街機手感平衡'}
             </p>
           </div>
 

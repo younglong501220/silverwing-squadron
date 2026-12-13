@@ -1,4 +1,4 @@
-// High-fidelity Arcade Web Audio Engine for Strikers 1945
+// High-fidelity Arcade Web Audio Engine for Silverwing 1945
 class ArcadeSoundEngine {
   private ctx: AudioContext | null = null;
   private bgmGain: GainNode | null = null;
@@ -122,7 +122,7 @@ class ArcadeSoundEngine {
     const t = this.ctx.currentTime;
     const osc = this.ctx.createOscillator();
     const gain = this.ctx.createGain();
-    // High-pitched classic Psikyo bullet beep
+    // High-pitched classic arcade bullet beep
     osc.type = 'sine';
     osc.frequency.setValueAtTime(1400, t);
     osc.frequency.exponentialRampToValueAtTime(350, t + 0.04);
@@ -294,7 +294,7 @@ class ArcadeSoundEngine {
     if (!this.ctx || !this.sfxGain) return;
     const t = this.ctx.currentTime;
     if (isSparkle) {
-      // Golden Jackpot Glint Chime! (Psikyo medal max timing)
+      // Golden Jackpot Glint Chime! (arcade medal max timing)
       const pitches = [880, 1174.66, 1396.91, 1760, 2093];
       pitches.forEach((f, i) => {
         if (!this.ctx || !this.sfxGain) return;

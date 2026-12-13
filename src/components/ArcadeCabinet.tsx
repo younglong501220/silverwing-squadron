@@ -56,7 +56,7 @@ export const ArcadeCabinet: React.FC = () => {
 
   // Load high scores & init
   useEffect(() => {
-    const savedLeaderboard = localStorage.getItem('strikers1945_leaderboard');
+    const savedLeaderboard = (localStorage.getItem('silverwing_leaderboard') ?? localStorage.getItem('strikers1945_leaderboard'));
     if (savedLeaderboard) {
       try {
         setLeaderboard(JSON.parse(savedLeaderboard));
@@ -71,10 +71,10 @@ export const ArcadeCabinet: React.FC = () => {
         { id: '4', initials: 'GUN', score: 142000, planeId: 'spitfire', stage: 1, date: '1995-10-02' },
       ];
       setLeaderboard(defaultEntries);
-      localStorage.setItem('strikers1945_leaderboard', JSON.stringify(defaultEntries));
+      localStorage.setItem('silverwing_leaderboard', JSON.stringify(defaultEntries));
     }
 
-    const savedHi = localStorage.getItem('strikers1945_hiscore');
+    const savedHi = (localStorage.getItem('silverwing_hiscore') ?? localStorage.getItem('strikers1945_hiscore'));
     if (savedHi) {
       setHiScore(parseInt(savedHi, 10));
     }
@@ -223,12 +223,13 @@ export const ArcadeCabinet: React.FC = () => {
 
     const updated = [...leaderboard, entry].sort((a, b) => b.score - a.score).slice(0, 10);
     setLeaderboard(updated);
-    localStorage.setItem('strikers1945_leaderboard', JSON.stringify(updated));
+    localStorage.setItem('silverwing_leaderboard', JSON.stringify(updated));
     setShowLeaderboard(true);
   };
 
   const handleClearLeaderboard = () => {
     setLeaderboard([]);
+    localStorage.removeItem('silverwing_leaderboard');
     localStorage.removeItem('strikers1945_leaderboard');
   };
 
@@ -260,7 +261,7 @@ export const ArcadeCabinet: React.FC = () => {
           <div className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-red-500 animate-ping" />
             <h1 className="font-['Press_Start_2P',monospace] text-xs sm:text-sm text-yellow-400 tracking-wider">
-              STRIKERS 1945
+              SILVERWING 1945
             </h1>
           </div>
 
@@ -382,14 +383,14 @@ export const ArcadeCabinet: React.FC = () => {
             <div className="absolute inset-0 z-30 bg-black/75 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center">
               <div className="mb-2">
                 <span className="text-[10px] tracking-[0.3em] text-red-500 font-extrabold uppercase">
-                  PSIKYO ARCADE STG CLASSIC 1995
+                  SILVERWING ARCADE STG
                 </span>
                 <h2 className="text-3xl sm:text-4xl font-['Press_Start_2P',monospace] text-transparent bg-clip-text bg-gradient-to-b from-yellow-300 via-amber-400 to-red-600 drop-shadow-[0_4px_12px_rgba(234,179,8,0.5)] my-2">
-                  STRIKERS
+                  SILVERWING
                   <br />
                   1945
                 </h2>
-                <div className="text-xs text-yellow-400/90 font-bold">打擊者 1945・重裝街機典藏版</div>
+                <div className="text-xs text-yellow-400/90 font-bold">銀翼聯隊・街機空戰典藏版</div>
               </div>
 
               {/* Current Plane Card */}
@@ -427,7 +428,7 @@ export const ArcadeCabinet: React.FC = () => {
               {/* Psychological prompt for coin pickup */}
               <div className="mt-4 flex items-center gap-1.5 text-[10px] text-yellow-400/80 bg-yellow-500/10 border border-yellow-500/20 px-3 py-1 rounded-full">
                 <Sparkles className="w-3.5 h-3.5 text-yellow-400" />
-                <span>彩京秘技：金幣旋轉至正面反光瞬間拾取可獲 +4000 MAXIMUM!</span>
+                <span>秘技：金幣旋轉至正面反光瞬間拾取可獲 +4000 MAXIMUM!</span>
               </div>
             </div>
           )}

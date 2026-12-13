@@ -133,7 +133,7 @@ export class Bullet {
         ctx.fillRect(this.x - 2, this.y - 8, 4, 16);
       }
     } else {
-      // Enemy bullets - classic Psikyo high-visibility glowing spheres & needles
+      // Enemy bullets - classic arcade high-visibility glowing spheres & needles
       if (this.type === 'enemy_sniper') {
         // Fast needle sniper bullet
         ctx.fillStyle = '#00ffff';
@@ -147,7 +147,7 @@ export class Bullet {
         ctx.arc(this.x, this.y, 2, 0, Math.PI * 2);
         ctx.fill();
       } else {
-        // Classic Psikyo bright magenta / crimson bullet
+        // Classic arcade bright magenta / crimson bullet
         ctx.fillStyle = '#ff2255';
         ctx.shadowColor = '#ff0033';
         ctx.shadowBlur = 8;
@@ -234,8 +234,8 @@ export class Enemy {
     }
 
     // Shooting behaviors
-    const speedMult = difficulty === 'PSIKYO' ? 1.3 : difficulty === 'HARD' ? 1.15 : 1.0;
-    const cooldownMult = difficulty === 'PSIKYO' ? 0.75 : difficulty === 'HARD' ? 0.85 : 1.0;
+    const speedMult = difficulty === 'INSANE' ? 1.3 : difficulty === 'HARD' ? 1.15 : 1.0;
+    const cooldownMult = difficulty === 'INSANE' ? 0.75 : difficulty === 'HARD' ? 0.85 : 1.0;
 
     if (this.type === 'small_recon') {
       if (this.shootTimer >= Math.floor(45 * cooldownMult) && this.y < playerY - 80) {
@@ -399,7 +399,7 @@ export class Boss {
       return;
     }
 
-    // Phase transition check at 45% HP! (Classic Psikyo armor eject / mech reveal)
+    // Phase transition check at 45% HP! (Classic arcade armor eject / mech reveal)
     if (this.phase === 1 && this.hp <= this.maxHp * 0.45) {
       this.phase = 2;
       this.name = this.stage === 2 ? '古代機關巨龍神兵「雷龍二式」' : '蒸氣魔改陸空巨神「鐵槌・極」';
@@ -412,7 +412,7 @@ export class Boss {
     const hoverSpeed = this.phase === 2 ? 0.04 : 0.025;
     this.x = 240 + Math.sin(this.timer * hoverSpeed) * hoverRange;
 
-    const speedMult = difficulty === 'PSIKYO' ? 1.25 : difficulty === 'HARD' ? 1.1 : 1.0;
+    const speedMult = difficulty === 'INSANE' ? 1.25 : difficulty === 'HARD' ? 1.1 : 1.0;
 
     if (this.phase === 1) {
       // Phase 1: Heavy Warship / Fortress Artillery Barrage
@@ -434,7 +434,7 @@ export class Boss {
         soundEngine.playEnemyShoot();
       }
     } else {
-      // Phase 2: Transformed Psikyo Mech / Laser Spiral Curtain!
+      // Phase 2: Transformed arcade Mech / Laser Spiral Curtain!
       // Continuous rapid spiraling needle curtain
       if (this.timer % 6 === 0 && (this.timer % 110) < 65) {
         const spiralAngle = this.timer * 0.38;
@@ -562,7 +562,7 @@ export class Item {
     }
 
     if (this.type === 'Gold') {
-      // Psikyo Gold Medal twinkle cycle: 60-frame loop.
+      // arcade Gold Medal twinkle cycle: 60-frame loop.
       // Between frames 48 and 56, the medal catches the sun gleam!
       const cycle = this.frame % 60;
       this.isTwinkling = cycle >= 48 && cycle <= 56;
@@ -622,7 +622,7 @@ export class Item {
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(-3, -7, 6, 4);
 
-      // Psikyo signature 4-point twinkle sparkle when facing flat!
+      // arcade signature 4-point twinkle sparkle when facing flat!
       if (this.isTwinkling) {
         ctx.fillStyle = '#ffffff';
         ctx.shadowColor = '#00ffff';
@@ -806,7 +806,7 @@ export class GameEngine {
     this.plane = getPlaneById(initialPlaneId);
     this.initBackground();
 
-    const storedHi = localStorage.getItem('strikers1945_hiscore');
+    const storedHi = (localStorage.getItem('silverwing_hiscore') ?? localStorage.getItem('strikers1945_hiscore'));
     if (storedHi) {
       this.hiScore = parseInt(storedHi, 10);
     }
@@ -915,7 +915,7 @@ export class GameEngine {
     this.callbacks.onScoreUpdate(this.score);
     if (this.score > this.hiScore) {
       this.hiScore = this.score;
-      localStorage.setItem('strikers1945_hiscore', this.hiScore.toString());
+      localStorage.setItem('silverwing_hiscore', this.hiScore.toString());
     }
   }
 
@@ -1008,7 +1008,7 @@ export class GameEngine {
 
     if (this.invulnerableTimer > 0) this.invulnerableTimer--;
 
-    // 2. Shooting & Psikyo Charge Logic
+    // 2. Shooting & arcade Charge Logic
     const firePressed = this.keys['KeyJ'] || this.keys['KeyZ'] || this.keys['Space'] || this.touchFire || this.autofire;
 
     if (firePressed) {
@@ -1198,7 +1198,7 @@ export class GameEngine {
       }
     }
 
-    // 8. Update Items & Psikyo Gold Medal Twinkle Pickup
+    // 8. Update Items & arcade Gold Medal Twinkle Pickup
     for (let i = this.items.length - 1; i >= 0; i--) {
       const item = this.items[i];
       item.update(this.width);
@@ -1220,7 +1220,7 @@ export class GameEngine {
           this.callbacks.onBombsUpdate(this.playerBombs);
           this.addFloatingText(this.playerX, this.playerY - 20, '+1 BOMB', '#00b0ff', 15);
         } else if (item.type === 'Gold') {
-          // Psikyo signature twinkle check!
+          // arcade signature twinkle check!
           if (item.isTwinkling) {
             soundEngine.playGold(true);
             this.addScore(4000);
@@ -1652,7 +1652,7 @@ export class GameEngine {
     ctx.arc(0, 0, this.plane.hitboxRadius, 0, Math.PI * 2);
     ctx.fill();
 
-    // Psikyo Charge Bar Gauge
+    // arcade Charge Bar Gauge
     if (this.chargeTimer > 0) {
       const ratio = Math.min(1, this.chargeTimer / this.maxCharge);
       ctx.fillStyle = 'rgba(0,0,0,0.6)';
